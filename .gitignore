@@ -275,4 +275,14 @@ Engine/Extras/ThirdPartyNotUE/SDKs/HostLinux/**
 /Engine/Source/ThirdParty/Facebook/IOS/**/*.json
 
 ### Custom
+# Our github workflows.
 !.github/**
+
+# New RiderLink folder.
+# See https://github.com/JetBrains/UnrealLink/commit/f6d4d6b1bfb2a7f1981e35c6f26a25d8f7334765
+# and https://github.com/JetBrains/UnrealLink/issues/179#issuecomment-1114149933
+/Engine/Plugins/Marketplace/Developer/RiderLink
+
+# Let the nested Rider ignore rules select shared project settings.
+!/.idea/
+!/.idea/**/

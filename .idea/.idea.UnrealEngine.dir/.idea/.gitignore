@@ -1,0 +1,10 @@
+# Ignore files by default, but scan directories for shared settings.
+*
+!*/
+
+# Shared Rider project settings.
+!/.gitignore
+!/encodings.xml
+!/indexLayout.xml
+!/misc.xml
+!/vcs.xml
