@@ -20,6 +20,95 @@ We have a vast amount of [official documentation](https://docs.unrealengine.com)
 If you need more, just ask! Many Epic developers read the [Discussion](https://forums.unrealengine.com/latest?exclude_tag=question) and [Q&A](https://forums.unrealengine.com/tag/question) forums on the [Epic Games Dev Community](https://dev.epicgames.com/community/) site, and we're proud to be part of a well-meaning, friendly, and welcoming community of thousands.
 
 
+GreyBody fork
+------------
+
+### Unreal Engine branch synchronization
+
+`.github/workflows/sync-unreal-engine.yml` synchronizes every branch from
+`EpicGames/UnrealEngine` into `greybodygames/UnrealEngine`. It supports manual
+dispatch and runs every six hours at 08:47, 14:47, 20:47 and 02:47 IST
+(03:17, 09:17, 15:17 and 21:17 UTC). GitHub
+may delay scheduled runs. Scheduled runs and manual dispatch depend on the
+workflow being present on this repository's default branch and Actions being enabled.
+
+The workflow uses a shallow, sparse checkout of only the synchronization script from this engine fork. Engine files are not checked out. The PowerShell 7
+script uses GitHub CLI (`gh api`); it never clones the engine and needs no extra
+PowerShell modules. Both branch lists are paginated before any writes occur.
+The workflow runs on `ubuntu-latest`, which provides PowerShell 7 and GitHub CLI.
+
+| Branch state | Result |
+| --- | --- |
+| Present upstream, missing in fork | Created at the upstream commit SHA |
+| Same commit | Unchanged |
+| Fork tip is an ancestor of upstream tip | Fast-forwarded using `force: false` |
+| Fork has commits absent from upstream, or histories diverge | Skipped and reported |
+| Present only in fork | Preserved and reported |
+
+There are no force updates, merges, branch deletions, or tag operations.
+`greybody-release` is explicitly excluded from synchronization, even if Epic
+publishes that name. Other fork-only branches are preserved; if Epic later
+publishes a branch with the same name, the same ancestry safeguards apply.
+Upstream branches deleted later do not cause fork branches to be deleted.
+
+The comparison uses captured commit SHAs with the fork as base and upstream as
+head. GitHub also enforces fast-forward ancestry against the current ref when
+updating it, protecting concurrent fork commits. Concurrent creation, protected
+branches, unrelated histories, permission failures, and other API errors are
+reported without falling back to a merge or forced update. Other branches are
+still processed after individual failures, and any API failure fails the run.
+Expected skips do not fail the run. Each branch's result appears in a Markdown
+table in the GitHub Actions job summary. CLI error details remain in the job logs.
+Runs are serialized; changes arriving during a run are picked up on a later run.
+
+#### Authentication
+
+The classic PAT is used only to enumerate Epic upstream branches. The automatic
+`GITHUB_TOKEN`, granted `contents: write` by the workflow, handles checkout,
+fork enumeration, commit comparisons, and branch writes. Checkout does not
+persist credentials. The script selects the appropriate credential through
+GitHub CLI's `GH_TOKEN`. No separately configured GitHub App is required.
+
+The only required Actions secret on `greybodygames/UnrealEngine` is
+`UNREAL_ENGINE_UPSTREAM_TOKEN`: a classic PAT with the `repo` scope, supplied
+directly on the repository or through organization settings.
+
+The PAT owner requires read access to `EpicGames/UnrealEngine`, including Epic
+account linking and an accepted invitation to Epic's GitHub organization. The
+PAT does not require fork write access or the `workflow` scope. Classic PATs
+cannot be restricted to one repository or to read-only private contents: the
+`repo` scope is broader than the reads performed by this script. Epic's token
+policy and any applicable SSO requirements still govern upstream access.
+
+Repository rules and branch protections still apply. Credential failures fail
+the run; there is no fallback from `GITHUB_TOKEN` to the PAT for fork operations.
+Private fork-network commit resolution and upstream PAT acceptance remain
+subject to verification in the first live run. A private repository can return
+404 when the credential lacks access.
+
+API references: [compare commits](https://docs.github.com/en/rest/commits/commits#compare-two-commits),
+[create/update refs](https://docs.github.com/en/rest/git/refs),
+[personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens),
+and [Epic GitHub access](https://www.unrealengine.com/en-US/ue-on-github).
+
+### Branch contract
+
+`EpicGames/UnrealEngine` is upstream; `greybodygames/UnrealEngine` is the fork.
+`release` tracks upstream without GreyBody modifications. `greybody-release`
+contains GreyBody customizations and the synchronization workflow, and is the
+intended default branch of the fork. Upstream updates to this custom branch are
+deliberate merges or rebases outside synchronization. The sync job only runs
+from `greybody-release` in `greybodygames/UnrealEngine`.
+
+Exact engine-based releases use tags. Synchronization never creates, updates,
+or deletes tags.
+The workflow must be published on `greybody-release`, that branch selected as
+the fork default, and the credentials configured before scheduled runs operate.
+The reference workflow in `greybodygames/automation` remains independently
+managed; only one host should be enabled for scheduled synchronization because
+Actions concurrency groups do not serialize runs across repositories.
+
+
 Branches
 --------
 
