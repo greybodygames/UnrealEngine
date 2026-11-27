@@ -43,7 +43,7 @@ $names = @($upstreamBranches.Keys) + @($forkBranches.Keys) | Sort-Object -CaseSe
 
 foreach ($name in $names) {
     try {
-        if ($name -ceq 'greybody-release') {
+        if ($name -ceq 'greybodygames-release') {
             $status = 'Preserved: customized engine branch'
         }
         elseif (-not $upstreamBranches.ContainsKey($name)) {

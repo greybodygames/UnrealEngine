@@ -20,7 +20,7 @@ We have a vast amount of [official documentation](https://docs.unrealengine.com)
 If you need more, just ask! Many Epic developers read the [Discussion](https://forums.unrealengine.com/latest?exclude_tag=question) and [Q&A](https://forums.unrealengine.com/tag/question) forums on the [Epic Games Dev Community](https://dev.epicgames.com/community/) site, and we're proud to be part of a well-meaning, friendly, and welcoming community of thousands.
 
 
-GreyBody fork
+GreyBody Games fork
 ------------
 
 ### Unreal Engine branch synchronization
@@ -46,7 +46,7 @@ The workflow runs on `ubuntu-latest`, which provides PowerShell 7 and GitHub CLI
 | Present only in fork | Preserved and reported |
 
 There are no force updates, merges, branch deletions, or tag operations.
-`greybody-release` is explicitly excluded from synchronization, even if Epic
+`greybodygames-release` is explicitly excluded from synchronization, even if Epic
 publishes that name. Other fork-only branches are preserved; if Epic later
 publishes a branch with the same name, the same ancestry safeguards apply.
 Upstream branches deleted later do not cause fork branches to be deleted.
@@ -94,15 +94,15 @@ and [Epic GitHub access](https://www.unrealengine.com/en-US/ue-on-github).
 ### Branch contract
 
 `EpicGames/UnrealEngine` is upstream; `greybodygames/UnrealEngine` is the fork.
-`release` tracks upstream without GreyBody modifications. `greybody-release`
-contains GreyBody customizations and the synchronization workflow, and is the
+`release` tracks upstream without GreyBody Games modifications. `greybodygames-release`
+contains GreyBody Games customizations and the synchronization workflow, and is the
 intended default branch of the fork. Upstream updates to this custom branch are
 deliberate merges or rebases outside synchronization. The sync job only runs
-from `greybody-release` in `greybodygames/UnrealEngine`.
+from `greybodygames-release` in `greybodygames/UnrealEngine`.
 
 Exact engine-based releases use tags. Synchronization never creates, updates,
 or deletes tags.
-The workflow must be published on `greybody-release`, that branch selected as
+The workflow must be published on `greybodygames-release`, that branch selected as
 the fork default, and the credentials configured before scheduled runs operate.
 The reference workflow in `greybodygames/automation` remains independently
 managed; only one host should be enabled for scheduled synchronization because
