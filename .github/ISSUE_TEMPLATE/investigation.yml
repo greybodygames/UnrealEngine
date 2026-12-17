@@ -1,0 +1,49 @@
+name: Investigation
+description: Investigate an unexpected result or compare possible fixes before choosing one.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This public issue tracks work in the GreyBody Games fork.
+        To notify Epic, [report the bug separately](https://forums.unrealengine.com/c/general/issues-and-bug-reporting-unreal-engine/243).
+
+        Remove secrets and private details from logs and captures.
+        For vulnerabilities, follow the [security policy](https://github.com/greybodygames/UnrealEngine/blob/greybodygames-release/SECURITY.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is uncertain and which decision depends on the answer?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Describe what you observed and how to reproduce it. Include the engine version, platform and any relevant measurements.
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions
+      description: What specific questions should the investigation answer?
+    validations:
+      required: true
+  - type: textarea
+    id: investigation-scope
+    attributes:
+      label: Investigation scope
+      description: What should be compared and what should stay constant? Include relevant versions, branches, settings or test cases.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected outcome
+      description: What result would answer the questions or justify a change?
+    validations:
+      required: true
+  - type: textarea
+    id: upstream-references
+    attributes:
+      label: Upstream references
+      description: Link any Epic reports, discussions, PRs or commits. Say who filed each report or PR and whether it covers the same problem.

@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible or intermittent problem with the engine or this fork.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This public issue tracks work in the GreyBody Games fork.
+        To notify Epic, [report the bug separately](https://forums.unrealengine.com/c/general/issues-and-bug-reporting-unreal-engine/243).
+
+        Remove secrets and private details from logs and captures.
+        For vulnerabilities, follow the [security policy](https://github.com/greybodygames/UnrealEngine/blob/greybodygames-release/SECURITY.md).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong and how does it affect your work?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the engine version or commit, platform and build configuration. For rendering issues, include the GPU and graphics API.
+    validations:
+      required: true
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Describe the smallest setup and steps that trigger the problem. If it happens intermittently, say how often you see it.
+    validations:
+      required: true
+  - type: textarea
+    id: observed-behavior
+    attributes:
+      label: Observed behavior
+      description: What happened? Include the first visible error or the last step that completed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What should have happened under the same conditions?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Share relevant log excerpts, measurements or screenshots. Separate your observations from any suspected cause.
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround
+      description: What did you try, what changed and what limitations remain?
+  - type: textarea
+    id: upstream-references
+    attributes:
+      label: Upstream references
+      description: Link any Epic reports, discussions, PRs or commits. Say who filed each report or PR and whether it covers the same problem.
