@@ -20,7 +20,7 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: Describe what you observed and how to reproduce it. Include the engine version, platform and any relevant measurements.
+      description: Describe your observations and how to reproduce them. Include the versions or commits tested, platform and relevant measurements.
   - type: textarea
     id: questions
     attributes:
@@ -43,7 +43,28 @@ body:
     validations:
       required: true
   - type: textarea
-    id: upstream-references
+    id: epic-reports
     attributes:
-      label: Upstream references
-      description: Link any Epic reports, discussions, PRs or commits. Say who filed each report or PR and whether it covers the same problem.
+      label: Epic reports
+      description: Link Epic tickets or forum threads. Name the reporter if known and explain how each relates to this issue.
+  - type: textarea
+    id: pull-requests
+    attributes:
+      label: Pull requests
+      description: Link relevant pull requests in this fork or upstream. Include the author and what each change addresses.
+  - type: textarea
+    id: development
+    attributes:
+      label: Development
+      description: Link relevant commits or branches. Mention an unpublished branch by name only if it is safe to share.
+  - type: textarea
+    id: follow-up
+    attributes:
+      label: Follow-up
+      description: List the remaining steps, including any report to Epic or verification on a new engine build.
+      placeholder: "- [ ] Compare the same test case on both engine versions."
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Resolution
+      description: Record the outcome and how you verified it. For a fix, include the first confirmed engine version or commit.
