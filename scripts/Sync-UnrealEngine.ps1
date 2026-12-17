@@ -3,21 +3,17 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
-$upstreamRepository = 'EpicGames/UnrealEngine'
+$upstreamRepository = 'UnrealEngine/UnrealEngine'
 $forkRepository = 'greybodygames/UnrealEngine'
 $failureCount = 0
 
-if ([string]::IsNullOrWhiteSpace($env:UPSTREAM_GH_TOKEN)) {
-    throw 'UNREAL_ENGINE_UPSTREAM_TOKEN is missing or empty'
-}
-if ([string]::IsNullOrWhiteSpace($env:FORK_GH_TOKEN)) {
-    throw 'GITHUB_TOKEN is missing or empty'
+if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN)) {
+    throw 'GH_TOKEN is missing or empty'
 }
 
 # Finish both paginated inventories before writing. Git branch names are case-sensitive.
 $branches = @{}
 foreach ($repository in $upstreamRepository, $forkRepository) {
-    $env:GH_TOKEN = if ($repository -eq $upstreamRepository) { $env:UPSTREAM_GH_TOKEN } else { $env:FORK_GH_TOKEN }
     $json = gh api "repos/$repository/branches?per_page=100" --paginate --slurp
     if ($LASTEXITCODE -ne 0) { throw "Branch listing failed: $repository" }
 
@@ -28,8 +24,8 @@ foreach ($repository in $upstreamRepository, $forkRepository) {
         }
     }
 }
-# All comparisons and mutations target the fork using only GITHUB_TOKEN.
-$env:GH_TOKEN = $env:FORK_GH_TOKEN
+
+# All comparisons and mutations target the fork.
 $upstreamBranches = $branches[$upstreamRepository]
 $forkBranches = $branches[$forkRepository]
 $names = @($upstreamBranches.Keys) + @($forkBranches.Keys) | Sort-Object -CaseSensitive -Unique

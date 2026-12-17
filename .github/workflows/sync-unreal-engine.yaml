@@ -30,6 +30,5 @@ jobs:
       - name: Synchronize upstream branches
         shell: pwsh
         env:
-          UPSTREAM_GH_TOKEN: ${{ secrets.UNREAL_ENGINE_UPSTREAM_TOKEN }}
-          FORK_GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: ./scripts/Sync-UnrealEngine.ps1

@@ -25,8 +25,8 @@ GreyBody Games fork
 
 ### Unreal Engine branch synchronization
 
-`.github/workflows/sync-unreal-engine.yml` synchronizes every branch from
-`EpicGames/UnrealEngine` into `greybodygames/UnrealEngine`. It supports manual
+`.github/workflows/sync-unreal-engine.yaml` synchronizes every branch from
+`UnrealEngine/UnrealEngine` into `greybodygames/UnrealEngine`. It supports manual
 dispatch and runs every six hours at 08:47, 14:47, 20:47 and 02:47 IST
 (03:17, 09:17, 15:17 and 21:17 UTC). GitHub
 may delay scheduled runs. Scheduled runs and manual dispatch depend on the
@@ -63,37 +63,19 @@ Runs are serialized; changes arriving during a run are picked up on a later run.
 
 #### Authentication
 
-The classic PAT is used only to enumerate Epic upstream branches. The automatic
-`GITHUB_TOKEN`, granted `contents: write` by the workflow, handles checkout,
-fork enumeration, commit comparisons, and branch writes. Checkout does not
-persist credentials. The script selects the appropriate credential through
-GitHub CLI's `GH_TOKEN`. No separately configured GitHub App is required.
+The workflow passes GitHub's built-in `GITHUB_TOKEN` to GitHub CLI as `GH_TOKEN`.
+It reads branches from the public upstream and uses `contents: write` on the fork
+to create or fast-forward branches. No personal access token or additional
+Actions secret is required. Checkout does not persist credentials. Repository
+rules and branch protections still apply.
 
-The only required Actions secret on `greybodygames/UnrealEngine` is
-`UNREAL_ENGINE_UPSTREAM_TOKEN`: a classic PAT with the `repo` scope, supplied
-directly on the repository or through organization settings.
-
-The PAT owner requires read access to `EpicGames/UnrealEngine`, including Epic
-account linking and an accepted invitation to Epic's GitHub organization. The
-PAT does not require fork write access or the `workflow` scope. Classic PATs
-cannot be restricted to one repository or to read-only private contents: the
-`repo` scope is broader than the reads performed by this script. Epic's token
-policy and any applicable SSO requirements still govern upstream access.
-
-Repository rules and branch protections still apply. Credential failures fail
-the run; there is no fallback from `GITHUB_TOKEN` to the PAT for fork operations.
-Private fork-network commit resolution and upstream PAT acceptance remain
-subject to verification in the first live run. A private repository can return
-404 when the credential lacks access.
-
-API references: [compare commits](https://docs.github.com/en/rest/commits/commits#compare-two-commits),
-[create/update refs](https://docs.github.com/en/rest/git/refs),
-[personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens),
-and [Epic GitHub access](https://www.unrealengine.com/en-US/ue-on-github).
+See GitHub's documentation on [listing branches](https://docs.github.com/en/rest/branches/branches#list-branches),
+[comparing commits](https://docs.github.com/en/rest/commits/commits#compare-two-commits),
+and [creating and updating refs](https://docs.github.com/en/rest/git/refs).
 
 ### Branch contract
 
-`EpicGames/UnrealEngine` is upstream; `greybodygames/UnrealEngine` is the fork.
+`UnrealEngine/UnrealEngine` is upstream; `greybodygames/UnrealEngine` is the fork.
 `release` tracks upstream without GreyBody Games modifications. `greybodygames-release`
 contains GreyBody Games customizations and the synchronization workflow, and is the
 intended default branch of the fork. Upstream updates to this custom branch are
@@ -103,7 +85,7 @@ from `greybodygames-release` in `greybodygames/UnrealEngine`.
 Exact engine-based releases use tags. Synchronization never creates, updates,
 or deletes tags.
 The workflow must be published on `greybodygames-release`, that branch selected as
-the fork default, and the credentials configured before scheduled runs operate.
+the fork default, and Actions enabled for scheduled runs to operate.
 The reference workflow in `greybodygames/automation` remains independently
 managed; only one host should be enabled for scheduled synchronization because
 Actions concurrency groups do not serialize runs across repositories.
